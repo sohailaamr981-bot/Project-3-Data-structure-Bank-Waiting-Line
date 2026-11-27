@@ -1,0 +1,103 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Queue {
+private:
+    string names[100];
+    int front;
+    int rear;
+
+public:
+    Queue() {
+        front = 0;
+        rear = -1;
+    }
+
+    void enqueue(string name) {
+        if (rear == 99) {
+            cout << "Queue is full\n";
+            return;
+        }
+
+        rear++;
+        names[rear] = name;
+
+        cout << "Customer added successfully!\n";
+    }
+
+    string dequeue() {
+        string name = names[front];
+        front++;
+
+        return name;
+    }
+
+    bool isEmpty() {
+        return front > rear;
+    }
+
+    void show() {
+        if (isEmpty()) {
+            cout << "No customers waiting\n";
+            return;
+        }
+
+        cout << "Waiting customers:\n";
+
+        for (int i = front; i <= rear; i++) {
+            cout << names[i] << endl;
+        }
+    }
+};
+
+int main() {
+    Queue bank;
+    int choice;
+    string name;
+
+    do {
+        cout << "\n===== Bank Waiting Line =====\n";
+        cout << "1. New customer\n";
+        cout << "2. Serve next\n";
+        cout << "3. Show line\n";
+        cout << "0. Exit\n";
+
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            cout << "Enter customer name: ";
+            cin.ignore();
+            getline(cin, name);
+
+            bank.enqueue(name);
+        }
+
+        else if (choice == 2) {
+            if (bank.isEmpty()) {
+                cout << "No customers waiting\n";
+            }
+            else {
+                name = bank.dequeue();
+                cout << "Now serving: " << name << endl;
+            }
+        }
+
+        else if (choice == 3) {
+            bank.show();
+        }
+
+        else if (choice == 0) {
+            cout << "Goodbye!\n";
+        }
+
+        else {
+            cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
